@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tambola Number Speaker</title>
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    min-height: 100vh;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container{
+    width: 100%;
+    max-width: 950px;
+    text-align: center;
+}
+
+h1{
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+
+#numberBox{
+    width: 260px;
+    height: 260px;
+    margin: auto;
+    background: white;
+    color: black;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+    font-weight: bold;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+    margin-bottom: 30px;
+}
+
+.buttons{
+    margin-bottom: 30px;
+}
+
+button{
+    padding: 15px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+button:hover{
+    transform: scale(1.05);
+}
+
+.drawBtn{
+    background: #00c853;
+    color: white;
+}
+
+.resetBtn{
+    background: #d50000;
+    color: white;
+}
+
+.autoBtn{
+    background: #2962ff;
+    color: white;
+}
+
+.stopBtn{
+    background: #ff9100;
+    color: white;
+}
+
+.info{
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+#history{
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 20px;
+    min-height: 120px;
+    font-size: 26px;
+    line-height: 45px;
+    word-wrap: break-word;
+}
+
+.timerBox{
+    margin-bottom: 25px;
+}
+
+input{
+    padding: 12px;
+    width: 120px;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    text-align: center;
+}
+
+label{
+    font-size: 22px;
+    margin-right: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🎲 Tambola Number Speaker</h1>
+
+    <div id="numberBox">--</div>
+
+    <div class="timerBox">
+        <label>Auto Play Timer (seconds)</label>
+
+        <input 
+            type="number"
+            id="timerInput"
+            min="1"
+            value="5"
+        >
+    </div>
+
+    <div class="buttons">
+
+        <button class="drawBtn" onclick="drawNumber()">
+            Draw Number
+        </button>
+
+        <button class="autoBtn" onclick="startAuto()">
+            Auto Play
+        </button>
+
+        <button class="stopBtn" onclick="stopAuto()">
+            Stop
+        </button>
+
+        <button class="resetBtn" onclick="resetGame()">
+            Reset
+        </button>
+
+    </div>
+
+    <div class="info">
+        Remaining Numbers:
+        <span id="remaining">90</span>
+    </div>
+
+    <h2>Called Numbers</h2>
+
+    <div id="history"></div>
+
+</div>
+
+<script>
+
+let sequence = [];
+let currentIndex = 0;
+let called = [];
+let autoPlay = null;
+
+function generateSequence(){
+
+    sequence = [];
+
+    for(let i = 1; i <= 90; i++){
+        sequence.push(i);
+    }
+
+    // Shuffle numbers
+    for(let i = sequence.length - 1; i > 0; i--){
+
+        let j = Math.floor(Math.random() * (i + 1));
+
+        [sequence[i], sequence[j]] = [sequence[j], sequence[i]];
+    }
+
+    currentIndex = 0;
+}
+
+generateSequence();
+
+function speak(text){
+
+    speechSynthesis.cancel();
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    speech.rate = 0.9;
+    speech.pitch = 1;
+    speech.volume = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+
+function drawNumber(){
+
+    if(currentIndex >= sequence.length){
+
+        stopAuto();
+
+        speak("All numbers are finished");
+
+        alert("Game Over!");
+
+        return;
+    }
+
+    let num = sequence[currentIndex];
+
+    currentIndex++;
+
+    called.push(num);
+
+    document.getElementById("numberBox").innerText = num;
+
+    document.getElementById("history").innerText = called.join(", ");
+
+    document.getElementById("remaining").innerText =
+        90 - currentIndex;
+
+    speak("Number " + num);
+}
+
+function startAuto(){
+
+    if(autoPlay !== null){
+        return;
+    }
+
+    let seconds =
+        document.getElementById("timerInput").value;
+
+    if(seconds < 1){
+        seconds = 1;
+    }
+
+    drawNumber();
+
+    autoPlay = setInterval(() => {
+
+        drawNumber();
+
+    }, seconds * 1000);
+}
+
+function stopAuto(){
+
+    clearInterval(autoPlay);
+
+    autoPlay = null;
+}
+
+function resetGame(){
+
+    stopAuto();
+
+    generateSequence();
+
+    called = [];
+
+    document.getElementById("numberBox").innerText = "--";
+
+    document.getElementById("history").innerText = "";
+
+    document.getElementById("remaining").innerText = 90;
+
+    speechSynthesis.cancel();
+
+    speak("New game started");
+}
+
+</script>
+
+</body>
+</html>

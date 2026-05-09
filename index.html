@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tambola Game</title>
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.welcomeBox{
+    text-align: center;
+    color: white;
+    animation: fadeIn 1.5s ease;
+}
+
+h1{
+    font-size: 70px;
+    margin-bottom: 20px;
+}
+
+h2{
+    font-size: 40px;
+    margin-bottom: 40px;
+    color: #ffd54f;
+}
+
+button{
+    padding: 18px 40px;
+    font-size: 24px;
+    border: none;
+    border-radius: 15px;
+    background: #00c853;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+button:hover{
+    transform: scale(1.08);
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="welcomeBox">
+
+    <h1>🎲 Tambola Night 🎲</h1>
+
+    <!-- CHANGE YOUR NAME HERE -->
+    <h2>Hosted By Mister Stark</h2>
+
+    <button onclick="startGame()">
+        Start Game
+    </button>
+
+</div>
+
+<script>
+
+function startGame(){
+
+    // Change this to your tambola page file name
+    window.location.href = "game.html";
+}
+
+</script>
+
+</body>
+</html>
